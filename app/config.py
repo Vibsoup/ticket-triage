@@ -6,9 +6,8 @@ from being printed by accident in logs or tracebacks.
 """
 from functools import lru_cache
 
-from pydantic import SecretStr
+from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
-
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
@@ -26,6 +25,13 @@ class Settings(BaseSettings):
     # Optional: enables the /api/ai endpoint
     anthropic_api_key: SecretStr | None = None
     anthropic_model: str = "claude-haiku-5-5"
+    @field_validator("app_api_key", "anthropic_api_key", mode="before")
+    @classmethod
+    def _blank_means_unset(cls, v):
+        if v is None or (isinstance(v, str) and v.strip() == ""):
+            return None
+        return v
+
 
     # Simple per-IP rate limit for write + AI endpoints
     rate_limit_per_minute: int = 60
