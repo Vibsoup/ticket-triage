@@ -2,7 +2,7 @@
 
 **An LLM-powered ticket triage system that classifies, prioritises, routes and drafts first replies for customer-support tickets, reaching <X>% category accuracy on a hand-labeled test set** ([docs/EVAL.md](docs/EVAL.md)).
 
-**Live demo:** <https://your-app.onrender.com>  ·  **Repo:** <https://github.com/you/ticket-triage>
+**Repo:** <https://github.com/Vibsoup/ticket-triage>
 
 ## 1. Problem
 Support teams at food delivery, e-commerce and fintech companies lose hours reading, categorising and routing tickets by hand. Slow triage means slow responses and unhappy customers.
@@ -81,11 +81,11 @@ Measured on `data/labeled_test.csv`: 20 tickets that I labeled by hand, which ar
 
 | Field | Claude | Keyword baseline* |
 |---|---|---|
-| Category | <X>% | 95% |
-| Priority | <X>% | 75% |
-| Sentiment | <X>% | 50% |
-| Team | <X>% | 95% |
-| All 4 correct | <X>% | — |
+| Category | <90>% | 95% |
+| Priority | <85>% | 75% |
+| Sentiment | <60>% | 50% |
+| Team | <90>% | 95% |
+| All 4 correct | <50>% | 35% |
 
 \*The baseline's keywords were written while looking at the test set, so it is overfit and only a sanity check.
 
