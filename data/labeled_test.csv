@@ -1,0 +1,21 @@
+id,subject,body,category,priority,sentiment,team
+T01,Charged after cancelling,"I cancelled my gym membership plan in the app on the 2nd, but you charged me again on the 5th. Please reverse it.",Billing,P2,Negative,Payments
+T02,Where's my refund,I was promised a refund for my damaged headphones two weeks ago. Still nothing in my account.,Refund,P2,Negative,Payments
+T03,Driver never came,The app says my food was delivered but no one came to my door. I'm still hungry and I paid.,Order & Delivery,P2,Frustrated,Logistics
+T04,Someone used my card,I see three purchases from your store in another city that I did not make. My card might be compromised.,Fraud & Security,P1,Negative,Trust & Safety
+T05,Password reset email,I'm not receiving the password reset email. Checked spam too. How else can I get in?,Account,P3,Neutral,Account Support
+T06,App freezes,The app freezes on the splash screen since this morning's update. Android 13.,Bug report,P2,Negative,Engineering
+T07,Thanks!,Your support person Arjun was super helpful today. Just wanted to say thanks.,Feedback,P4,Positive,Customer Success
+T08,Suggestion,It would be great to have a split-bill option when ordering with friends.,Feedback,P4,Neutral,Customer Success
+T09,WORST EXPERIENCE,I HAVE CALLED FOUR TIMES ABOUT MY WRONG ORDER AND NOBODY HELPS. FIX IT OR I'M LEAVING.,Order & Delivery,P2,Frustrated,Logistics
+T10,Delivery partner,Can I tip my delivery partner after the order is completed?,Other,P4,Neutral,Customer Success
+T11,Wallet balance gone,"My wallet balance of Rs 5,000 disappeared overnight and I got an OTP I didn't request. Help!",Fraud & Security,P1,Frustrated,Trust & Safety
+T12,Wrong size,"Received shoes in size 8 instead of 10. Need an exchange, no rush.",Order & Delivery,P3,Neutral,Logistics
+T13,Statement download error,Downloading my monthly statement gives an 'unknown error' message. Tried 3 times.,Bug report,P3,Negative,Engineering
+T14,Update phone number,I got a new phone number. How do I update it on my profile?,Account,P3,Neutral,Account Support
+T15,Price difference,The price at checkout was Rs 50 higher than what the menu showed. Please explain this extra charge.,Billing,P3,Negative,Payments
+T16,Stale bread,The sandwich bread was stale and hard. Pretty disappointed.,Order & Delivery,P3,Negative,Logistics
+T17,Return refund amount,I returned 2 items but got a refund only for one. Please refund the other Rs 1200.,Refund,P2,Negative,Payments
+T18,Everything broken,Payments are failing for everyone in my office since 10am. Your status page says all good. This is a major outage.,Bug report,P1,Frustrated,Engineering
+T19,Business hours,Are your stores open on public holidays?,Other,P4,Neutral,Customer Success
+T20,Account closure,Please close my account and delete my data. I no longer use the service.,Account,P3,Neutral,Account Support

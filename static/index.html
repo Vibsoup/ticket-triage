@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ticket Triage Assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Ticket Triage Assistant</h1>
+    <span id="status" class="pill">checking…</span>
+  </header>
+
+  <main>
+    <!-- INPUT -->
+    <section class="card">
+      <div class="input-grid">
+        <div>
+          <label class="lbl" for="subject">Subject (optional)</label>
+          <input id="subject" maxlength="200" placeholder="e.g. Charged twice">
+          <label class="lbl" for="body">Ticket text</label>
+          <textarea id="body" maxlength="2000" placeholder="Hi, I was charged twice for my March subscription…"></textarea>
+          <div class="row small"><span id="counter" class="muted">0 / 2000</span><span class="muted">Input is capped at 2,000 characters</span></div>
+        </div>
+        <div>
+          <span class="lbl">Or upload a CSV</span>
+          <label id="drop" class="drop" for="csv">
+            <strong>Drop tickets.csv here</strong>
+            <span class="muted">or click to choose · columns: id, subject, body · max 50 rows</span>
+            <span id="file-name" class="muted"></span>
+          </label>
+          <input id="csv" type="file" accept=".csv,text/csv" hidden>
+        </div>
+      </div>
+      <div class="row actions">
+        <div class="btns">
+          <button id="triage-btn">Triage ticket</button>
+          <button id="upload-btn" class="ghost" disabled>Upload CSV</button>
+          <button id="sample-btn" class="ghost">Load sample tickets</button>
+        </div>
+        <span id="busy" class="muted" hidden>Triaging…</span>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+    </section>
+
+    <!-- LATEST RESULT -->
+    <section id="latest" class="card" hidden></section>
+
+    <!-- DASHBOARD -->
+    <section class="card">
+      <div class="row"><h2>Dashboard</h2><span class="muted small">Counts reflect the filters</span></div>
+      <div class="kpis">
+        <div class="kpi"><span class="kpi-v" id="k-total">0</span><span class="muted">Tickets</span></div>
+        <div class="kpi"><span class="kpi-v" id="k-p1">0</span><span class="muted">P1 critical</span></div>
+        <div class="kpi"><span class="kpi-v" id="k-frus">0%</span><span class="muted">Frustrated</span></div>
+        <div class="kpi"><span class="kpi-v" id="k-ai">0%</span><span class="muted">Triaged by AI</span></div>
+      </div>
+      <div class="charts">
+        <div class="chart-box wide"><h3>Ticket volume by category and priority</h3><canvas id="chart-cat"></canvas></div>
+        <div class="chart-box"><h3>By team</h3><canvas id="chart-team"></canvas></div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="card">
+      <div class="row">
+        <h2>Results</h2>
+        <button id="clear-btn" class="link danger">Clear all</button>
+      </div>
+      <div class="filters">
+        <select id="f-category"><option value="">All categories</option></select>
+        <select id="f-priority"><option value="">All priorities</option></select>
+        <select id="f-team"><option value="">All teams</option></select>
+        <select id="f-sentiment"><option value="">All sentiments</option></select>
+        <input id="f-q" type="search" placeholder="Search text…" maxlength="100">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Summary</th><th>Category</th><th>Priority</th><th>Sentiment</th><th>Team</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="muted">No tickets yet. Paste one above or load the samples.</p>
+    </section>
+
+    <details class="card">
+      <summary>Settings</summary>
+      <label class="lbl">API key (only if the server sets APP_API_KEY)
+        <input id="api-key" type="password" autocomplete="off">
+      </label>
+    </details>
+  </main>
+
+  <template id="detail-tpl">
+    <div class="row"><h2 class="d-title"></h2><button class="link d-close">Close</button></div>
+    <div class="badges"></div>
+    <p class="d-route"></p>
+    <p class="muted small d-summary"></p>
+    <details class="d-orig"><summary class="small">Original ticket</summary><p class="d-body"></p></details>
+    <span class="lbl">Drafted reply</span>
+    <textarea class="d-reply" maxlength="1200" readonly></textarea>
+    <div class="btns">
+      <button class="d-copy">Copy reply</button>
+      <button class="ghost d-edit">Edit</button>
+      <span class="muted small d-msg"></span>
+    </div>
+  </template>
+
+  <script src="/static/vendor/chart.umd.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
