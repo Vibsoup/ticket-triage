@@ -15,7 +15,7 @@ from app.db import get_session
 from app.models import ReplyUpdate, Ticket, TicketRead
 from app.schemas import CATEGORIES, PRIORITIES, SENTIMENTS, TEAMS, Category, Priority, Sentiment, Team, TicketIn
 from app.security import rate_limit, require_api_key
-from app.services.triage import LLMCall, make_claude_caller, triage
+from app.services.triage import LLMCall, make_llm_caller, triage
 
 router = APIRouter(prefix="/api", tags=["tickets"])
 write_guards = [Depends(require_api_key), Depends(rate_limit)]
@@ -28,12 +28,12 @@ SAMPLE_FILE = Path(__file__).resolve().parents[2] / "data" / "sample_tickets.csv
 
 @lru_cache
 def _cached_caller(key_present: bool) -> LLMCall | None:  # build the client once, not per request
-    return make_claude_caller(get_settings()) if key_present else None
+    return make_llm_caller(get_settings()) if key_present else None
 
 
 def get_llm(settings: Settings = Depends(get_settings)) -> LLMCall | None:
     """Dependency so tests can swap in a fake LLM."""
-    return _cached_caller(settings.anthropic_api_key is not None)
+    return _cached_caller(settings.ai_enabled)
 
 
 def _save(session: Session, items: list[TicketIn], llm: LLMCall | None) -> list[Ticket]:
@@ -203,4 +203,4 @@ def stats(session: Session = Depends(get_session), filters: Filters = Depends())
 def meta(settings: Settings = Depends(get_settings)):
     """Allowed values for the frontend filters, so they never drift from the schema."""
     return {"categories": CATEGORIES, "priorities": PRIORITIES, "teams": TEAMS, "sentiments": SENTIMENTS,
-            "ai_enabled": settings.anthropic_api_key is not None}
+            "ai_enabled": settings.ai_enabled}

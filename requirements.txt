@@ -5,3 +5,4 @@ sqlmodel==0.0.50
 pydantic-settings==2.16.4
 anthropic==2.19.0
 python-multipart==0.0.34
+google-genai==3.9.0

@@ -24,19 +24,24 @@ class Settings(BaseSettings):
     # Optional: if set, write endpoints require header `X-API-Key: <value>`
     app_api_key: SecretStr | None = None
 
-    # Optional: enables the /api/ai endpoint
+    # Optional: enables AI triage with Claude
     anthropic_api_key: SecretStr | None = None
     anthropic_model: str = "claude-haiku-5-5"
 
-    @field_validator("app_api_key", "anthropic_api_key", mode="before")
+    # Optional free alternative: Google Gemini (used only when no Anthropic key is set)
+    gemini_api_key: SecretStr | None = None
+    gemini_model: str = "gemini-3.5-flash-lite"
+    gemini_min_interval_seconds: float = 6.5  # free tier ~10 requests/min
+
+    # Simple per-IP rate limit for write + AI endpoints
+    rate_limit_per_minute: int = 60
+
+    @field_validator("app_api_key", "anthropic_api_key", "gemini_api_key", mode="before")
     @classmethod
     def _blank_means_unset(cls, v):
         if v is None or (isinstance(v, str) and v.strip() == ""):
             return None
         return v
-
-    # Simple per-IP rate limit for write + AI endpoints
-    rate_limit_per_minute: int = 60
 
     @property
     def cors_origin_list(self) -> list[str]:
@@ -45,6 +50,16 @@ class Settings(BaseSettings):
     @property
     def is_production(self) -> bool:
         return self.environment.lower() == "production"
+
+    @property
+    def ai_enabled(self) -> bool:
+        return self.anthropic_api_key is not None or self.gemini_api_key is not None
+
+    @property
+    def ai_label(self) -> str:
+        if self.anthropic_api_key is not None:
+            return f"Claude ({self.anthropic_model})"
+        return f"Gemini ({self.gemini_model})"
 
 
 @lru_cache

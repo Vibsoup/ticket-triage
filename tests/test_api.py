@@ -243,10 +243,12 @@ def test_stats_respect_filters(client):
     s = client.get("/api/stats?priority=P1").json()
     assert s["total"] == 1 and s["by_category"]["Fraud & Security"] == 1 and s["by_source"] == {"rules": 1}
 
+
+
 @pytest.mark.parametrize("blank", ["", "   "])
 def test_blank_keys_mean_unset(blank):
-    s = Settings(app_api_key=blank, anthropic_api_key=blank, _env_file=None)
-    assert s.app_api_key is None and s.anthropic_api_key is None
+    s = Settings(app_api_key=blank, anthropic_api_key=blank, gemini_api_key=blank, _env_file=None)
+    assert s.app_api_key is None and s.anthropic_api_key is None and s.gemini_api_key is None
 
 
 def test_blank_api_key_does_not_lock_writes(client):

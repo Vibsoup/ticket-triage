@@ -127,6 +127,49 @@ def make_claude_caller(settings: Settings) -> LLMCall | None:
 
     return call
 
+# ---------------- Gemini client (free tier) ----------------
+def make_gemini_caller(settings: Settings) -> LLMCall | None:
+    if settings.gemini_api_key is None:
+        return None
+    import threading
+    import time
+
+    from google import genai
+    from google.genai import types
+
+    client = genai.Client(api_key=settings.gemini_api_key.get_secret_value())
+    config = types.GenerateContentConfig(
+        system_instruction=SYSTEM_PROMPT,
+        temperature=0,  # same ticket -> same answer
+        max_output_tokens=4096,
+        response_mime_type="application/json",
+    )
+    lock = threading.Lock()
+    last_call = [0.0]
+
+    def call(messages: list[dict]) -> str:
+        # Free tier allows only a few requests per minute: space calls out instead of getting 429 errors.
+        with lock:
+            wait = settings.gemini_min_interval_seconds - (time.monotonic() - last_call[0])
+            if wait > 0:
+                time.sleep(wait)
+            last_call[0] = time.monotonic()
+        contents = [
+            types.Content(
+                role="model" if m["role"] == "assistant" else "user",
+                parts=[types.Part(text=m["content"])],
+            )
+            for m in messages
+        ]
+        resp = client.models.generate_content(model=settings.gemini_model, contents=contents, config=config)
+        return resp.text or ""
+
+    return call
+
+
+def make_llm_caller(settings: Settings) -> LLMCall | None:
+    """Claude if its key is set, otherwise Gemini, otherwise None (keyword rules)."""
+    return make_claude_caller(settings) or make_gemini_caller(settings)
 
 # ---------------- Fallback: keyword rules ----------------
 KEYWORDS: list[tuple[str, list[str]]] = [  # order matters: first match wins (most specific first)

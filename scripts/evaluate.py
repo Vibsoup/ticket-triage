@@ -19,7 +19,7 @@ from datetime import date
 from pathlib import Path
 
 from app.config import get_settings
-from app.services.triage import make_claude_caller, triage
+from app.services.triage import make_llm_caller, triage
 
 ROOT = Path(__file__).resolve().parents[1]
 TEST_FILE = ROOT / "data" / "labeled_test.csv"
@@ -33,8 +33,8 @@ def main() -> None:
     args = parser.parse_args()
 
     settings = get_settings()
-    llm = None if args.rules else make_claude_caller(settings)
-    mode = f"Claude ({settings.anthropic_model})" if llm else "keyword rules fallback (no API key)"
+    llm = None if args.rules else make_llm_caller(settings)
+    mode = settings.ai_label if llm else "keyword rules fallback (no API key)"
 
     rows = list(csv.DictReader(TEST_FILE.open(encoding="utf-8")))
     correct = dict.fromkeys(FIELDS, 0)
@@ -69,7 +69,7 @@ def main() -> None:
             "",
             "> ⚠️ This is the keyword fallback, and its keyword list was written while looking at this test set,"
             " so this number is optimistic (overfit). Use it only as a sanity check;"
-            " the Claude run is the real result.",
+            " the AI model run is the real result.",
         ] if llm is None else []),
         "",
         "| Field | Accuracy |",

@@ -68,7 +68,7 @@ app.include_router(tickets.router)
 
 @app.get("/api/health", tags=["meta"])
 def health():
-    return {"status": "ok", "ai_enabled": settings.anthropic_api_key is not None}
+    return {"status": "ok", "ai_enabled": settings.ai_enabled}
 
 
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
